@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Azaan | Masjid Broadcast</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #064e3b, #065f46, #047857);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 text-white">
+
+<div class="glass max-w-2xl w-full rounded-3xl shadow-2xl p-8 fade-in">
+
+<div class="text-center mb-8">
+  <div class="text-5xl mb-2">☪</div>
+  <h1 class="text-2xl font-bold">Online Azaan Broadcast</h1>
+  <p class="text-sm opacity-80">Connect to your Masjid Live</p>
+</div>
+
+<!-- LANGUAGE SWITCH BUTTONS -->
+<div class="flex justify-center gap-3 mb-6">
+  <button onclick="setLang('en')" class="bg-white text-green-800 px-4 py-2 rounded-lg font-semibold hover:scale-105 transition">English</button>
+  <button onclick="setLang('hi')" class="bg-white text-green-800 px-4 py-2 rounded-lg font-semibold hover:scale-105 transition">हिंदी</button>
+  <button onclick="setLang('ur')" class="bg-white text-green-800 px-4 py-2 rounded-lg font-semibold hover:scale-105 transition">اردو</button>
+</div>
+
+<h2 id="title" class="text-xl font-bold mb-4 text-center"></h2>
+
+<div id="instructions" class="space-y-3 mb-6 text-sm leading-relaxed"></div>
+
+<div class="text-center mb-6">
+  <a href="https://onlineazan.com/iosandroid.html" target="_blank"
+     class="inline-block bg-emerald-400 text-green-900 px-6 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition">
+    <span id="downloadText"></span>
+  </a>
+</div>
+
+<p id="scrollText" class="text-center text-sm mb-4 opacity-90"></p>
+
+<div class="mb-6">
+  <img id="languageImage" src="" class="rounded-xl shadow-lg w-full">
+</div>
+
+<div id="jazak" class="text-center font-semibold mb-6"></div>
+
+<div class="border-t border-white/30 pt-4 text-center text-xs opacity-90">
+  <p id="specialTitle" class="font-bold mb-2"></p>
+  <p>BAMAI BROTHERS</p>
+  <p>SHOHDA E KARBALA COMMITTEE</p>
+  <p>SUNNI NOORI MASJID COMMITTEE</p>
+</div>
+
+</div>
+
+<script>
+
+const registeredNumber = "115724377699";
+
+const images = {
+  en: "english.jpg",
+  hi: "hindi.jpg",
+  ur: "urdu.jpg"
+};
+
+const content = {
+
+en: {
+title: "How to Use the Online Azaan App",
+instructions: `
+<p>1. Click the download button below.</p>
+<p>2. Install the Online Azaan App on your mobile.</p>
+<p>3. Open the app after installation.</p>
+<p>4. In the login section, type or paste this registered number:</p>
+<p class="font-bold text-lg text-yellow-300">${registeredNumber}</p>
+<p>5. Allow notification & sound permissions.</p>
+<p>6. You will now receive live Azaan broadcast from our Masjid.</p>
+`,
+button: "Download App",
+scroll: "To understand the example, scroll below.",
+jazak: "JazakAllah Khair for supporting our Masjid.",
+special: "Special Thanks To"
+},
+
+hi: {
+title: "ऑनलाइन अज़ान ऐप कैसे उपयोग करें",
+instructions: `
+<p>1. नीचे दिए गए डाउनलोड बटन पर क्लिक करें।</p>
+<p>2. ऐप को अपने मोबाइल में इंस्टॉल करें।</p>
+<p>3. इंस्टॉल होने के बाद ऐप खोलें।</p>
+<p>4. लॉगिन सेक्शन में यह रजिस्टर्ड नंबर टाइप या पेस्ट करें:</p>
+<p class="font-bold text-lg text-yellow-300">${registeredNumber}</p>
+<p>5. नोटिफिकेशन और साउंड परमिशन चालू करें।</p>
+<p>6. अब आपको हमारी मस्जिद से लाइव अज़ान प्राप्त होगी।</p>
+`,
+button: "ऐप डाउनलोड करें",
+scroll: "उदाहरण समझने के लिए नीचे स्क्रॉल करें।",
+jazak: "हमारी मस्जिद का समर्थन करने के लिए जज़ाकल्लाह ख़ैर।",
+special: "विशेष धन्यवाद"
+},
+
+ur: {
+title: "آن لائن اذان ایپ استعمال کرنے کا طریقہ",
+instructions: `
+<p>1. نیچے دیئے گئے ڈاؤن لوڈ بٹن پر کلک کریں۔</p>
+<p>2. ایپ کو اپنے موبائل میں انسٹال کریں۔</p>
+<p>3. انسٹال ہونے کے بعد ایپ کھولیں۔</p>
+<p>4. لاگ ان سیکشن میں یہ رجسٹرڈ نمبر ٹائپ یا پیسٹ کریں:</p>
+<p class="font-bold text-lg text-yellow-300">${registeredNumber}</p>
+<p>5. نوٹیفکیشن اور ساؤنڈ کی اجازت آن کریں۔</p>
+<p>6. اب آپ کو ہماری مسجد سے لائیو اذان موصول ہوگی۔</p>
+`,
+button: "ایپ ڈاؤن لوڈ کریں",
+scroll: "مثال سمجھنے کے لیے نیچے اسکرول کریں۔",
+jazak: "ہماری مسجد کی حمایت کرنے پر جزاک اللہ خیر۔",
+special: "خصوصی شکریہ"
+}
+
+};
+
+function setLang(lang){
+
+  document.getElementById("title").innerHTML = content[lang].title;
+  document.getElementById("instructions").innerHTML = content[lang].instructions;
+  document.getElementById("downloadText").innerHTML = content[lang].button;
+  document.getElementById("jazak").innerHTML = content[lang].jazak;
+  document.getElementById("specialTitle").innerHTML = content[lang].special;
+  document.getElementById("scrollText").innerHTML = content[lang].scroll;
+
+  document.getElementById("languageImage").src = images[lang];
+
+  document.body.dir = (lang === "ur") ? "rtl" : "ltr";
+}
+
+// Load English by default
+window.onload = function() {
+  setLang('en');
+};
+
+</script>
+
+</body>
+</html>
